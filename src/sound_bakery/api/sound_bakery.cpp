@@ -76,7 +76,12 @@ sbk_status sbk_system_create()
 {
     ZoneScoped;
 
-    return sbk::to_status(sbk::engine::system::create());
+    auto result = sbk::engine::system::create();
+    if (!result.has_value())
+    {
+        sbk::log_error(result.error().code(), "sbk_system_create failed", result.error().location());
+    }
+    return sbk::to_status(result);
 }
 
 sbk_status sbk_system_init(sbk_system_config config)
@@ -85,7 +90,12 @@ sbk_status sbk_system_init(sbk_system_config config)
 
     if (sbk::engine::system* const system = sbk::engine::system::get())
     {
-        return sbk::to_status(system->init(config));
+        auto result = system->init(config);
+        if (!result.has_value())
+        {
+            sbk::log_error(result.error().code(), "sbk_system_init failed", result.error().location());
+        }
+        return sbk::to_status(result);
     }
 
     return SBK_ERR_BAKERY_UNINITIALIZED;
@@ -97,7 +107,12 @@ sbk_status sbk_system_update()
 
     if (sbk::engine::system* const system = sbk::engine::system::get())
     {
-        return sbk::to_status(system->update());
+        auto result = system->update();
+        if (!result.has_value())
+        {
+            sbk::log_error(result.error().code(), "sbk_system_update failed", result.error().location());
+        }
+        return sbk::to_status(result);
     }
 
     return SBK_ERR_BAKERY_UNINITIALIZED;
