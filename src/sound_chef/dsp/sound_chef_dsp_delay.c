@@ -385,7 +385,7 @@ static sc_dsp_parameter s_delayDry      = {sc_dsp_parameter_type_float, "Dry", 0
 static sc_dsp_parameter s_delayWet      = {sc_dsp_parameter_type_float, "Wet", 0.0F, 1.0F, 0.5F};
 static sc_dsp_parameter s_delayFeedback = {sc_dsp_parameter_type_float, "Feedback", 0.0F, 1.0F, 0.0F};
 
-static sc_dsp_parameter* s_delayParams[SC_DSP_DELAY_PARAM_COUNT] = {&s_delayDelay, &s_delayDry, &s_delayWet, &s_delayFeedback};
+static const sc_dsp_parameter* s_delayParams[SC_DSP_DELAY_PARAM_COUNT] = {&s_delayDelay, &s_delayDry, &s_delayWet, &s_delayFeedback};
 
 sc_dsp_description g_dspDelayVTable = 
 {

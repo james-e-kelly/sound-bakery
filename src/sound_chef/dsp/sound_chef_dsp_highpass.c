@@ -67,7 +67,7 @@ static sc_dsp_parameter s_highpassCutoffParam =
     SC_DSP_CUTOFF_MIN
 };
 
-static sc_dsp_parameter* s_highpassParams[SC_DSP_HIGHPASS_PARAM_COUNT] = 
+static const sc_dsp_parameter* s_highpassParams[SC_DSP_HIGHPASS_PARAM_COUNT] = 
 {
     &s_highpassCutoffParam
 };
