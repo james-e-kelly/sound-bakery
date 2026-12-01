@@ -197,25 +197,23 @@ sbk_status sbk_system_get_object_info(uint64_t index, sbk_id* id, char* name, ui
     SBK_STATUS_CHECK(nameSize > 0, SBK_ERR_INVALID_PARAMETER);
     SBK_STATUS_CHECK(actualNameSize != NULL, SBK_ERR_INVALID_PARAMETER);
 
-    if (sbk::engine::system* const system = sbk::engine::system::get())
-    {
-        const std::shared_ptr<sbk::core::database_object> object = system->get_database_object_at(index).lock();
-        SBK_STATUS_CHECK(object, SBK_ERR_BAKERY_OBJECT_NOT_FOUND);
+    const sbk::engine::system* const system = sbk::engine::system::get();
+    SBK_STATUS_CHECK(system != NULL, SBK_ERR_BAKERY_UNINITIALIZED);
 
-        const sbk_id objectID        = object->get_database_id();
-        const std::string objectName = object->get_database_name();
+    const std::shared_ptr<sbk::core::database_object> object = system->get_database_object_at(index).lock();
+    SBK_STATUS_CHECK(object, SBK_ERR_BAKERY_OBJECT_NOT_FOUND);
 
-        *id             = objectID;
-        *actualNameSize = objectName.size();
+    const sbk_id objectID        = object->get_database_id();
+    const std::string objectName = object->get_database_name();
 
-        const std::size_t copyCount = std::min<std::size_t>(objectName.size(), nameSize - 1);
-        std::memcpy(name, objectName.data(), copyCount);
-        name[copyCount] = '\0';
+    *id             = objectID;
+    *actualNameSize = objectName.size();
 
-        return SBK_SUCCESS;
-    }
+    const std::size_t copyCount = std::min<std::size_t>(objectName.size(), nameSize - 1);
+    std::memcpy(name, objectName.data(), copyCount);
+    name[copyCount] = '\0';
 
-    return SBK_ERR_BAKERY_UNINITIALIZED;
+    return SBK_SUCCESS;
 }
 
 namespace sbk::engine
