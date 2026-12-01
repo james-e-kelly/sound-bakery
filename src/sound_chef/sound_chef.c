@@ -570,7 +570,7 @@ sbk_status sc_system_read_pcm_frames(sc_system* system, void* framesOut, ma_uint
 {
     SC_CHECK_ARG(system != NULL);
     SC_CHECK_ARG(framesOut != NULL);
-    SC_CHECK_ARG(frameCount != NULL);
+    SC_CHECK_ARG(frameCount > 0);
 
     ++system->callbackIndex;
     sc_system_prepare_voices(system, frameCount);
