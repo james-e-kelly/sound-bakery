@@ -100,6 +100,9 @@ CPMAddPackage(
     NAME boost
     URL https://github.com/boostorg/boost/releases/download/boost-1.87.0/boost-1.87.0-cmake.tar.xz
     EXCLUDE_FROM_ALL YES
+    # Backport of boostorg/locale's fix for boostorg/boost#1162: CMake 4.5+ rejects
+    # Boost.Locale's source_group(TREE) call. Drop once on a Boost release that includes it.
+    PATCHES "${PROJECT_SOURCE_DIR}/cmake/patches/boost_locale_source_group.patch"
 )
 
 CPMAddPackage(
