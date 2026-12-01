@@ -315,18 +315,6 @@ Creation And Deletion Macros
     } while (0)
 
 /**
- * @brief Allocates memory, zeroes, and checks for errors and OOM.
- */
-#define SC_CALLOC(ptr, size, system)                                        \
-    do                                                                      \
-    {                                                                       \
-        SC_CHECK_ARG((size) > 0);                                           \
-        SC_CHECK_ARG((system) != NULL);                                     \
-        (ptr) = ma_calloc((size), &(system)->engine.allocationCallbacks);   \
-        SC_CHECK_MEM((ptr));                                                \
-    } while (0)
-
-/**
  * @brief Creates an object of type @p type, zeroes the memory, and returns on errors.
  *
  * Example:
