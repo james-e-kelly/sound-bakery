@@ -106,7 +106,7 @@ var NAVTREEINDEX =
 [
 "ChefProgrammerGuide.html",
 "editor__defines_8h_source.html",
-"structsbk_1_1engine_1_1property__subscription.html"
+"structsbk_1_1engine_1_1soundbank__database.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

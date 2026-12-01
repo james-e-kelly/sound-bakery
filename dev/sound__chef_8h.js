@@ -31,7 +31,6 @@ var sound__chef_8h =
     [ "sc_bank", "structsc__bank.html", null ],
     [ "sc_system_config", "structsc__system__config.html", null ],
     [ "sc_system", "structsc__system.html", null ],
-    [ "SC_CALLOC", "sound__chef_8h.html#aaa424f8fe469d589192a86c7255a3932", null ],
     [ "SC_CALLOC", "sound__chef_8h.html#a0101b568f9f93d6e3b94bb61fba07db2", null ],
     [ "SC_CHECK", "sound__chef_8h.html#afc69eff7bd5e58400c9c005fcbca2b17", null ],
     [ "SC_CHECK_AND_GOTO", "sound__chef_8h.html#a13add8bc62ef8d433bca234f7d58b816", null ],

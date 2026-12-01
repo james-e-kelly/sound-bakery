@@ -441,8 +441,6 @@ Macros</h2></td></tr>
 <tr class="memitem:a3bfdad2c01824a407a203d37aa53c18c" id="r_a3bfdad2c01824a407a203d37aa53c18c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3bfdad2c01824a407a203d37aa53c18c">SC_ZERO_OBJECT</a>(ptr)</td></tr>
 <tr class="memitem:a0101b568f9f93d6e3b94bb61fba07db2" id="r_a0101b568f9f93d6e3b94bb61fba07db2"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0101b568f9f93d6e3b94bb61fba07db2">SC_CALLOC</a>(ptr,  size,  system)</td></tr>
 <tr class="memdesc:a0101b568f9f93d6e3b94bb61fba07db2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates memory and checks for errors and OOM.  <br /></td></tr>
-<tr class="memitem:aaa424f8fe469d589192a86c7255a3932" id="r_aaa424f8fe469d589192a86c7255a3932"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa424f8fe469d589192a86c7255a3932">SC_CALLOC</a>(ptr,  size,  system)</td></tr>
-<tr class="memdesc:aaa424f8fe469d589192a86c7255a3932"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates memory and checks for errors and OOM.  <br /></td></tr>
 <tr class="memitem:a4bdefda6064b61a5a9797d8d2ae0fdc4" id="r_a4bdefda6064b61a5a9797d8d2ae0fdc4"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4bdefda6064b61a5a9797d8d2ae0fdc4">SC_CREATE</a>(ptr,  type,  system)</td></tr>
 <tr class="memdesc:a4bdefda6064b61a5a9797d8d2ae0fdc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates an object of type <code class="param">type</code>, zeroes the memory, and returns on errors.  <br /></td></tr>
 <tr class="memitem:a17969cc7b6a8db9adb816abd4f381eec" id="r_a17969cc7b6a8db9adb816abd4f381eec"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a17969cc7b6a8db9adb816abd4f381eec">SC_CREATE_ELSE_GOTO</a>(ptr,  type,  system,  dest)</td></tr>
@@ -1169,44 +1167,8 @@ void SC_API&#160;</td><td class="memItemRight" valign="bottom"><b>sc_channel_map
 </div><!-- fragment -->
 </div>
 </div>
-<a id="aaa424f8fe469d589192a86c7255a3932" name="aaa424f8fe469d589192a86c7255a3932"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaa424f8fe469d589192a86c7255a3932">&#9670;&#160;</a></span>SC_CALLOC <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define SC_CALLOC</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>ptr</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>system</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">do</span>                                                                      \</div>
-<div class="line">    {                                                                       \</div>
-<div class="line">        SC_CHECK_ARG((size) &gt; 0);                                           \</div>
-<div class="line">        SC_CHECK_ARG((system) != NULL);                                     \</div>
-<div class="line">        (ptr) = ma_calloc((size), &amp;(system)-&gt;engine.allocationCallbacks);   \</div>
-<div class="line">        SC_CHECK_MEM((ptr));                                                \</div>
-<div class="line">    } <span class="keywordflow">while</span> (0)</div>
-</div><!-- fragment -->
-<p>Allocates memory and checks for errors and OOM. </p>
-<p>Allocates memory, zeroes, and checks for errors and OOM. </p>
-
-</div>
-</div>
 <a id="a0101b568f9f93d6e3b94bb61fba07db2" name="a0101b568f9f93d6e3b94bb61fba07db2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0101b568f9f93d6e3b94bb61fba07db2">&#9670;&#160;</a></span>SC_CALLOC <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a0101b568f9f93d6e3b94bb61fba07db2">&#9670;&#160;</a></span>SC_CALLOC</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1237,7 +1199,6 @@ void SC_API&#160;</td><td class="memItemRight" valign="bottom"><b>sc_channel_map
 <div class="line">    } <span class="keywordflow">while</span> (0)</div>
 </div><!-- fragment -->
 <p>Allocates memory and checks for errors and OOM. </p>
-<p>Allocates memory, zeroes, and checks for errors and OOM. </p>
 
 </div>
 </div>
@@ -1491,8 +1452,8 @@ void SC_API&#160;</td><td class="memItemRight" valign="bottom"><b>sc_channel_map
 <p>Creates an object of type <code class="param">type</code>, zeroes the memory, and returns on errors. </p>
 <p>Example: </p><div class="fragment"><div class="line"><a class="code hl_struct" href="structsc__dsp.html">sc_dsp</a>* dsp = NULL;</div>
 <div class="line"><a class="code hl_define" href="#a4bdefda6064b61a5a9797d8d2ae0fdc4">SC_CREATE</a>(dsp, <a class="code hl_struct" href="structsc__dsp.html">sc_dsp</a>, system);</div>
-<div class="ttc" id="asound__chef_8h_html_a4bdefda6064b61a5a9797d8d2ae0fdc4"><div class="ttname"><a href="#a4bdefda6064b61a5a9797d8d2ae0fdc4">SC_CREATE</a></div><div class="ttdeci">#define SC_CREATE(ptr, type, system)</div><div class="ttdoc">Creates an object of type type, zeroes the memory, and returns on errors.</div><div class="ttdef"><b>Definition</b> sound_chef.h:338</div></div>
-<div class="ttc" id="astructsc__dsp_html"><div class="ttname"><a href="structsc__dsp.html">sc_dsp</a></div><div class="ttdoc">DSP units that connect and form chains within sc_node_group. Extensions of ma_node types with extra i...</div><div class="ttdef"><b>Definition</b> sound_chef.h:536</div></div>
+<div class="ttc" id="asound__chef_8h_html_a4bdefda6064b61a5a9797d8d2ae0fdc4"><div class="ttname"><a href="#a4bdefda6064b61a5a9797d8d2ae0fdc4">SC_CREATE</a></div><div class="ttdeci">#define SC_CREATE(ptr, type, system)</div><div class="ttdoc">Creates an object of type type, zeroes the memory, and returns on errors.</div><div class="ttdef"><b>Definition</b> sound_chef.h:326</div></div>
+<div class="ttc" id="astructsc__dsp_html"><div class="ttname"><a href="structsc__dsp.html">sc_dsp</a></div><div class="ttdoc">DSP units that connect and form chains within sc_node_group. Extensions of ma_node types with extra i...</div><div class="ttdef"><b>Definition</b> sound_chef.h:524</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

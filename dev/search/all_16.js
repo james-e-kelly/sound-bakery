@@ -40,7 +40,7 @@ var searchData=
   ['sc_5fambisonic_5fdecoder_37',['sc_ambisonic_decoder',['../structsc__ambisonic__decoder.html',1,'']]],
   ['sc_5faudio_5fchunk_38',['sc_audio_chunk',['../structsc__audio__chunk.html',1,'']]],
   ['sc_5fbank_39',['sc_bank',['../structsc__bank.html',1,'']]],
-  ['sc_5fcalloc_40',['SC_CALLOC',['../sound__chef_8h.html#a0101b568f9f93d6e3b94bb61fba07db2',1,'SC_CALLOC:&#160;sound_chef.h'],['../sound__chef_8h.html#aaa424f8fe469d589192a86c7255a3932',1,'SC_CALLOC:&#160;sound_chef.h']]],
+  ['sc_5fcalloc_40',['SC_CALLOC',['../sound__chef_8h.html#a0101b568f9f93d6e3b94bb61fba07db2',1,'sound_chef.h']]],
   ['sc_5fchannel_5flayout_41',['sc_channel_layout',['../structsc__channel__layout.html',1,'']]],
   ['sc_5fchannel_5flayout_5fbuild_5fmix_5fmatrix_42',['sc_channel_layout_build_mix_matrix',['../sound__chef_8h.html#a6f2a62e054a09201a88fb9330ecec6a3',1,'sound_chef_channel_layout.c']]],
   ['sc_5fchannel_5flayout_5fdetect_43',['sc_channel_layout_detect',['../sound__chef_8h.html#a099820f4746964b808f388752975c3f5',1,'sound_chef_channel_layout.c']]],

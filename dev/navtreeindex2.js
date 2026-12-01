@@ -1,6 +1,5 @@
 var NAVTREEINDEX2 =
 {
-"structsbk_1_1engine_1_1property__subscription.html":[12,0,2,0,34],
 "structsbk_1_1engine_1_1soundbank__database.html":[12,0,2,0,29],
 "structsbk_1_1engine_1_1soundbank__database__entry.html":[12,0,2,0,28],
 "structsbk_1_1engine_1_1soundbank__dependencies.html":[12,0,2,0,30],
