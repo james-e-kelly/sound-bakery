@@ -125,7 +125,10 @@ auto sbk::command_queue::process_commands(sbk::engine::system* system) noexcept 
             break;
         }
 
-        (void)process_command(messageView, system);
+        if (auto result = process_command(messageView, system); !result)
+        {
+            log_failed_command(messageView, result.error());
+        }
 
         SBK_TRY_C(m_messageQueue.read_end(messageView));
     }
@@ -144,17 +147,16 @@ auto sbk::command_queue::process_command(const message_queue<message_type>::mess
             return tl::make_unexpected<sbk::error>(sbk::error(SBK_ERR_AT_END, std::source_location::current()));
         case message_type::load_soundbank:
         {
-            const load_soundbank_message* message = messageView.cast<load_soundbank_message>();
+            const load_soundbank_message* const message = messageView.cast<load_soundbank_message>();
 
             sbk::core::serialization::binary_serializer binarySerializer;
-            const sbk::result<sbk_id> soundbankID = binarySerializer.load_object<sbk::core::serialization::serialized_soundbank>(system->get_current_object_owner(), message->filename);
-            SBK_CHECK_MSG(soundbankID.has_value(), SBK_ERR_BAKERY_SERIALIZATION, "failed to load soundbank '{}'", message->filename);
+            SBK_TRYV(binarySerializer.load_object<sbk::core::serialization::serialized_soundbank>(system->get_current_object_owner(), message->filename));
             SBK_INFO("Loaded Soundbank: {}", message->filename);
         }
         break;
         case message_type::post_event:
         {
-            const post_event_message* message = messageView.cast<post_event_message>();
+            const post_event_message* const message = messageView.cast<post_event_message>();
 
             auto event = system->try_find_database_object(message->eventID);
             SBK_CHECK(!event.expired(), SBK_ERR_BAKERY_OBJECT_NOT_FOUND);
@@ -171,7 +173,7 @@ auto sbk::command_queue::process_command(const message_queue<message_type>::mess
         break;
         case message_type::post_event_name:
         {
-            const post_event_name_message* message = messageView.cast<post_event_name_message>();
+            const post_event_name_message* const message = messageView.cast<post_event_name_message>();
 
             auto event = system->try_find_database_object(sbk::core::database_name(message->eventName));
             SBK_CHECK_MSG(!event.expired(), SBK_ERR_BAKERY_OBJECT_NOT_FOUND, "no event named '{}'", message->eventName);
@@ -188,7 +190,7 @@ auto sbk::command_queue::process_command(const message_queue<message_type>::mess
         break;
         case message_type::stop_all:
         {
-            const stop_all_message* message = messageView.cast<stop_all_message>();
+            const stop_all_message* const message = messageView.cast<stop_all_message>();
 
             const std::weak_ptr<sbk::core::database_object> gameObject = sbk::engine::get_game_object(message->gameObjectID);
             SBK_CHECK(!gameObject.expired(), SBK_ERR_BAKERY_OBJECT_NOT_FOUND);
@@ -203,7 +205,7 @@ auto sbk::command_queue::process_command(const message_queue<message_type>::mess
         break;
         case message_type::play_container:
         {
-            const play_container_message* message = messageView.cast<play_container_message>();
+            const play_container_message* const message = messageView.cast<play_container_message>();
 
             auto container = system->try_find_database_object(message->containerID);
             SBK_CHECK_MSG(!container.expired(), SBK_ERR_BAKERY_OBJECT_NOT_FOUND, "no container with ID '{}'", message->containerID);
@@ -222,4 +224,50 @@ auto sbk::command_queue::process_command(const message_queue<message_type>::mess
         break;
     }
     return sbk::ok();
+}
+
+auto sbk::command_queue::log_failed_command(const message_queue<message_type>::message_view& messageView, const sbk::error& error) noexcept -> void
+{
+    ZoneScoped;
+
+    switch (messageView.m_identifier)
+    {
+        case message_type::end_of_frame:
+            break;
+        case message_type::load_soundbank:
+        {
+            const load_soundbank_message* const message = messageView.cast<load_soundbank_message>();
+
+            sbk::log_error(error.code(), fmt::format("load_soundbank(filename={}) failed", message->filename), error.location());
+        }
+        break;
+        case message_type::post_event:
+        {
+            const post_event_message* const message = messageView.cast<post_event_message>();
+
+            sbk::log_error(error.code(), fmt::format("post_event(event={}, gameObject={}) failed", message->eventID, message->gameObjectID), error.location());
+        }
+        break;
+        case message_type::post_event_name:
+        {
+            const post_event_name_message* const message = messageView.cast<post_event_name_message>();
+
+            sbk::log_error(error.code(), fmt::format("post_event_name(event={}, gameObject={}) failed", message->eventName, message->gameObjectID), error.location());
+        }
+        break;
+        case message_type::stop_all:
+        {
+            const stop_all_message* const message = messageView.cast<stop_all_message>();
+
+            sbk::log_error(error.code(), fmt::format("stop_all(gameObject={}) failed", message->gameObjectID), error.location());
+        }
+        break;
+        case message_type::play_container:
+        {
+            const play_container_message* const message = messageView.cast<play_container_message>();
+
+            sbk::log_error(error.code(), fmt::format("play_container(container={}, gameObject={}) failed", message->containerID, message->gameObjectID), error.location());
+        }
+        break;
+    }
 }

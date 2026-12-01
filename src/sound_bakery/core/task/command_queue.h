@@ -80,6 +80,7 @@ namespace sbk
 
     private:
         auto process_command(const message_queue<message_type>::message_view& messageView, sbk::engine::system* system) noexcept -> sbk::result<>;
+        auto log_failed_command(const message_queue<message_type>::message_view& messageView, const sbk::error& error) noexcept -> void;
 
         message_queue<message_type> m_messageQueue;
     };
