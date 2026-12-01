@@ -4,11 +4,11 @@ Sound Bakery has two error "currencies":
 
 | Type | What it is | Where it lives |
 | --- | --- | --- |
-| `sbk_result` | A plain C status **code** (an `enum`). | The C ABI: every `sc_*` and public `sbk_*` function. |
+| `sbk_status` | A plain C status **code** (an `enum`). | The C ABI: every `sc_*` and public `sbk_*` function. |
 | `sbk::result<T>` | A rich result: a value **or** an `sbk::error` (code + message + source location). Alias for `tl::expected<T, sbk::error>`. | Internal C++ code. |
 
 **Rule of thumb:** prefer `sbk::result<T>` for new C++ code. Only return the raw
-`sbk_result` code when you must — i.e. at the C ABI boundary, or in older code not
+`sbk_status` code when you must — i.e. at the C ABI boundary, or in older code not
 yet migrated. Convert between them at the boundary with `sbk::to_status(...)`.
 
 Failures are **logged once, at the origin** (the spot they are first produced). Forwarding
@@ -25,19 +25,20 @@ Two questions decide it:
 | Your function returns... | Prefix |
 | --- | --- |
 | `sbk::result<T>` (preferred) | *(none)* — `SBK_TRY`, `SBK_CHECK`, `SBK_FAIL` |
-| `sbk_result` (C code) | `SBK_STATUS_` — `SBK_STATUS_TRY_C`, `SBK_STATUS_CHECK`, `SBK_STATUS_FAIL` |
+| `sbk_status` (C code) | `SBK_STATUS_` — `SBK_STATUS_TRY_C`, `SBK_STATUS_CHECK`, `SBK_STATUS_FAIL` |
 | `sbk_id` (legacy lookups) | `SBK_ID_` — `SBK_ID_CHECK` |
 
 | Verb | Meaning |
 | --- | --- |
 | `CHECK(cond, code)` | Guard a bool. If false: log + return `code` as a failure. |
-| `TRY(var, expr)` / `TRY_C(expr)` | Run a fallible call. On failure: log at origin + forward. `TRY` unwraps a `sbk::result`'s value into `var`; `TRY_C` wraps a C `sbk_result` call. |
+| `TRY(var, expr)` / `TRY_C(expr)` | Run a fallible call. On failure: log at origin + forward. `TRY` unwraps a `sbk::result`'s value into `var`; `TRY_C` wraps a C `sbk_status` call. |
 | `FAIL(code, ...)` | Unconditionally log + return a failure (e.g. an unreachable branch). |
+| `REPORT(cond, code)` | Log on failure but **don't return**; the caller keeps going. Works in any function, whatever it returns. |
 
 | Suffix | Meaning |
 | --- | --- |
 | `_MSG` | Adds a **fmt-style** message + args for context the code alone can't convey. |
-| `_C` | The thing being `TRY`'d is a C function returning `sbk_result`. |
+| `_C` | The thing being `TRY`'d is a C function returning `sbk_status`. |
 
 Base (non-`_MSG`) macros auto-fill the message with the stringized condition/expression,
 so only reach for `_MSG` when a human sentence adds information.
@@ -49,7 +50,7 @@ so only reach for `_MSG` when a human sentence adds information.
 ```cpp
 SBK_TRY(auto value, some_result_returning_fn());  // unwrap value, or forward the error
 SBK_TRYV(some_result_void_fn());                  // run it, or forward the error (no value)
-SBK_TRY_C(sc_system_init(sys, &cfg));             // wrap a C sbk_result call, forward as error
+SBK_TRY_C(sc_system_init(sys, &cfg));             // wrap a C sbk_status call, forward as error
 SBK_TRY_C_MSG(sc_..(..), "while starting '{}'", name);
 SBK_CHECK(ptr != nullptr, SBK_ERR_NULL);          // guard
 SBK_CHECK_MSG(ok, SBK_ERR_BAKERY, "bad state for '{}'", name);
@@ -57,7 +58,7 @@ SBK_FAIL(SBK_ERR_BAKERY, "unreachable: type {}", n);
 return sbk::ok();                                 // success for result<void>
 ```
 
-**Family 2 — your function returns `sbk_result`** (C ABI / legacy):
+**Family 2 — your function returns `sbk_status`** (C ABI / legacy):
 
 ```cpp
 SBK_STATUS_CHECK(ptr != nullptr, SBK_ERR_NULL);
@@ -74,6 +75,20 @@ return SBK_SUCCESS;
 SBK_ID_CHECK(std::filesystem::exists(file), SBK_ERR_INVALID_FILE);
 SBK_ID_CHECK_MSG(id != 0, SBK_ERR_BAKERY_OBJECT_NOT_FOUND, "no object '{}'", name);
 return foundId;
+```
+
+**Family 4 — log only, no return** (any function; the caller keeps going):
+
+```cpp
+SBK_REPORT(ptr != nullptr, SBK_ERR_NULL);                        // log if false, carry on
+SBK_REPORT_MSG(ok, SBK_ERR_BAKERY, "bad state for '{}'", name);
+SBK_REPORTV(some_result_void_fn());                              // log a failed sbk::result
+SBK_REPORT_C(sc_system_update(sys));                             // log a failed C call
+
+if (SBK_REPORT_IF(ptr != nullptr, SBK_ERR_NULL))                 // log if false, and branch on it
+    use(ptr);
+if (SBK_REPORT_IF_C(sc_system_play_sound(sys, sound, &voice, nullptr, SC_FALSE)))  // true on success
+    use(voice);
 ```
 
 ## Worked example: `system::create_project`
@@ -104,7 +119,7 @@ public `sbk_*` C functions (`api/sound_bakery.cpp`), which return the raw code a
 the rich implementation with `sbk::to_status`:
 
 ```cpp
-sbk_result sbk_system_create()  // C ABI: must return sbk_result
+sbk_status sbk_system_create()  // C ABI: must return sbk_status
 {
     return sbk::to_status(sbk::engine::system::create());  // create() returns sbk::result<void>
 }
@@ -115,7 +130,7 @@ sbk_result sbk_system_create()  // C ABI: must return sbk_result
 At the C ABI boundary, call the rich implementation and collapse it to a code:
 
 ```cpp
-sbk_result sbk_system_update()                     // C ABI: must return sbk_result
+sbk_status sbk_system_update()                     // C ABI: must return sbk_status
 {
     return sbk::to_status(system::get()->update());  // update() returns sbk::result<>
 }
@@ -123,5 +138,5 @@ sbk_result sbk_system_update()                     // C ABI: must return sbk_res
 
 ## Adding a new error code
 
-Add it to the `sbk_result` enum in `inc/sound_chef/sound_chef_common.h`, then add a
+Add it to the `sbk_status` enum in `inc/sound_chef/sound_chef.h`, then add a
 matching `case` to `sbk::to_string()` in `error.cpp` so it logs with a readable name.
