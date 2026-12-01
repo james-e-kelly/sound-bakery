@@ -9,12 +9,12 @@ var UserManual =
       [ "Built for Scale and Teams", "Design.html#autotoc_md42", null ]
     ] ],
     [ "Roadmap", "Roadmap.html", [
-      [ "The runtime contract", "Roadmap.html#autotoc_md47", null ],
-      [ "0.1.0 — MVP", "Roadmap.html#autotoc_md49", null ],
-      [ "0.2.0 – 0.9.0 — Game Jam Ready", "Roadmap.html#autotoc_md50", null ],
-      [ "1.0.0 — Indie ready", "Roadmap.html#autotoc_md51", null ],
-      [ "2.0.0 — AA ready", "Roadmap.html#autotoc_md52", null ],
-      [ "3.0.0+ — Console &amp; AAA", "Roadmap.html#autotoc_md53", null ]
+      [ "The runtime contract", "Roadmap.html#autotoc_md52", null ],
+      [ "0.1.0 — MVP", "Roadmap.html#autotoc_md54", null ],
+      [ "0.2.0 – 0.9.0 — Game Jam Ready", "Roadmap.html#autotoc_md55", null ],
+      [ "1.0.0 — Indie ready", "Roadmap.html#autotoc_md56", null ],
+      [ "2.0.0 — AA ready", "Roadmap.html#autotoc_md57", null ],
+      [ "3.0.0+ — Console &amp; AAA", "Roadmap.html#autotoc_md58", null ]
     ] ],
     [ "Guides", "Guides.html", "Guides" ]
 ];

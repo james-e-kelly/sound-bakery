@@ -71,9 +71,9 @@ var NAVTREE =
       [ "Community", "md_CONTRIBUTING.html#autotoc_md36", null ]
     ] ],
     [ "Inspiration", "md_docs_2Inspiration.html", [
-      [ "Audio Tools", "md_docs_2Inspiration.html#autotoc_md44", null ],
-      [ "Open-Source Projects", "md_docs_2Inspiration.html#autotoc_md45", null ],
-      [ "UI/UX", "md_docs_2Inspiration.html#autotoc_md46", null ]
+      [ "Audio Tools", "md_docs_2Inspiration.html#autotoc_md49", null ],
+      [ "Open-Source Projects", "md_docs_2Inspiration.html#autotoc_md50", null ],
+      [ "UI/UX", "md_docs_2Inspiration.html#autotoc_md51", null ]
     ] ],
     [ "User Manual", "UserManual.html", "UserManual" ],
     [ "Todo List", "todo.html", null ],
@@ -105,8 +105,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "ChefProgrammerGuide.html",
-"editor__defines_8h_source.html",
-"structsbk_1_1engine_1_1soundbank__database.html"
+"dir_ff0a2b414402cdf234dd33d609b6c52b.html",
+"structsbk_1_1engine_1_1gather__children__context.html#a9e04c42bab2130817b28e3a98401bf5e"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

@@ -16,11 +16,11 @@ var searchData=
   ['design_20philosophy_13',['Design Philosophy',['../Design.html',1,'UserManual']]],
   ['detached_5ftask_14',['detached_task',['../structsbk_1_1detached__task.html',1,'sbk']]],
   ['details_5fwidget_15',['details_widget',['../classdetails__widget.html',1,'']]],
-  ['do_20i_20use_16',['Which macro do I use?',['../result_8h.html#autotoc_md60',1,'']]],
+  ['do_20i_20use_16',['Which macro do I use?',['../result_8h.html#autotoc_md65',1,'']]],
   ['documentation_17',['Documentation',['../index.html#autotoc_md8',1,'Documentation'],['../md_CONTRIBUTING.html#autotoc_md34',1,'Documentation']]],
   ['doxygen_18',['Using Doxygen',['../md_CONTRIBUTING.html#autotoc_md35',1,'']]],
   ['drain_19',['drain',['../classsbk_1_1executor.html#a392dfa15407b4e8ae0cc5289edd88052',1,'sbk::executor::drain()'],['../classsbk_1_1manual__executor.html#aea69d6ea07a4342e1ed6a716e308f1b1',1,'sbk::manual_executor::drain()']]],
   ['draw_5fassociate_5fcontainer_20',['draw_associate_container',['../classproperty__drawer.html#ad7cfbcc0b3cf334260b53422be099635',1,'property_drawer']]],
-  ['dsp_21',['DSP',['../ChefProgrammerGuide.html#autotoc_md65',1,'']]],
-  ['dsp_20effects_22',['Available DSP Effects',['../ChefProgrammerGuide.html#autotoc_md71',1,'']]]
+  ['dsp_21',['DSP',['../ChefProgrammerGuide.html#autotoc_md70',1,'']]],
+  ['dsp_20effects_22',['Available DSP Effects',['../ChefProgrammerGuide.html#autotoc_md76',1,'']]]
 ];
