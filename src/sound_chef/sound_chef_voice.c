@@ -988,7 +988,7 @@ static void sc_voice_real_process_pcm_frames(ma_node* node, const float** frames
         sc_real_voice_update_highpass_if_required(realVoice);
         sc_real_voice_update_lowpass_if_required(realVoice);
 
-        ma_uint8 temp[SC_TEMP_STACK_BUFFER_SIZE];
+        float temp[SC_TEMP_STACK_BUFFER_SIZE / sizeof(float)];
         const ma_uint64 tempCapInFrames = sizeof(temp) / ma_get_bytes_per_frame(dataSourceFormat, dataSourceChannels);
 
         ma_uint64 totalFramesRead = 0;
