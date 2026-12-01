@@ -4,6 +4,7 @@
 #include <float.h>
 #include <math.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 #define SC_MINUS_3DB 0.70710678f
 #define SC_PI        3.14159265358979323846
