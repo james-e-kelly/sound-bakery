@@ -830,6 +830,7 @@ sbk_status sc_system_create_dsp(sc_system* system, const sc_dsp_config* config, 
     SC_CHECK_ARG(dsp != NULL);
 
     SC_CREATE(*dsp, sc_dsp, system);
+    SC_ZERO_OBJECT(*dsp);
 
     (*dsp)->handle = config->handle;
     (*dsp)->system = system;
