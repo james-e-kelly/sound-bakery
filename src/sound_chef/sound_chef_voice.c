@@ -372,8 +372,9 @@ sbk_status sc_voice_get_cursor_position_in_seconds(sc_system* system, sc_voice_h
     SC_CHECK_ARG(outSeconds!= NULL);
     sc_voice* voice;
     SC_CHECK_STATUS(sc_voice_resolve(system, handle, &voice));
+    sc_uint32 sampleRate = 0;
+    SC_CHECK_STATUS(sc_system_get_sample_rate(system, &sampleRate));
     const sc_uint64 playCursorInFrames = c89atomic_load_64(&voice->playCursor);
-    const ma_uint32 sampleRate         = ma_engine_get_sample_rate(system);
     /* VC6 does not support division of unsigned 64-bit integers with floating point numbers. Need to use a signed number. This shouldn't effect anything in practice. */
     *outSeconds = (ma_int64)playCursorInFrames / (float)sampleRate;
     return SBK_SUCCESS;
@@ -385,7 +386,8 @@ sbk_status sc_voice_set_cursor_position_in_seconds(sc_system* system, sc_voice_h
     SC_CHECK_ARG(seconds >= 0.0F);
     sc_voice* voice;
     SC_CHECK_STATUS(sc_voice_resolve(system, handle, &voice));
-    const ma_uint32 sampleRate = ma_engine_get_sample_rate(system);
+    const ma_uint32 sampleRate = 0;
+    SC_CHECK_STATUS(sc_system_get_sample_rate(system, &sampleRate));
     const sc_int64 targetFrames = (sc_int64)(seconds * (float)sampleRate);
     c89atomic_store_i64(&voice->pendingSeekFrames, targetFrames);
     return SBK_SUCCESS;

@@ -591,6 +591,19 @@ sbk_status sc_system_get_clock(sc_system* system, sc_uint64* outClock)
     return SBK_SUCCESS;
 }
 
+sbk_status sc_system_get_sample_rate(sc_system* system, sc_uint32* outSampleRate)
+{
+    SC_CHECK_ARG(system != NULL);
+    SC_CHECK_ARG(outSampleRate != NULL);
+    const ma_uint32 sampleRate = ma_engine_get_sample_rate(&system->engine);
+    if (sampleRate > 0)
+    {
+        *outSampleRate = sampleRate;
+        return SBK_SUCCESS;
+    }
+    return SBK_ERR_CHEF;
+}
+
 static ma_uint32 get_flags_from_mode(sc_sound_mode mode)
 {
     ma_uint32 flags = 0;

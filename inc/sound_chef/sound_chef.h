@@ -1415,6 +1415,7 @@ sbk_status SC_API sc_system_update(sc_system* system);
  * (@ref sc_node_group_get_clock), which may differ from the system's in future.
  */
 sbk_status SC_API sc_system_get_clock(sc_system* system, sc_uint64* outClock);
+sbk_status SC_API sc_system_get_sample_rate(sc_system* system, sc_uint32* outSampleRate);
 
 /**
  * @brief Process all voices and calculates whether they are virtual or not. Called during @ref sc_system_update.
