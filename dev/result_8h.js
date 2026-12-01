@@ -10,7 +10,6 @@ var result_8h =
     [ "SBK_REPORT_IF", "result_8h.html#a3dc3a5d78bfa7f23707dc63b641493b9", null ],
     [ "SBK_REPORT_IF_C", "result_8h.html#a8227e462b5b2b222e957cc690d05c9cc", null ],
     [ "SBK_REPORT_MSG", "result_8h.html#aab549e9356a0b70be02555677dafc2b0", null ],
-    [ "SBK_REPORTV", "result_8h.html#a15c8f648f22d4a1f7afb3d141c9ed103", null ],
     [ "SBK_STATUS_CHECK", "result_8h.html#a1ab9d77dab8b2f50d23067ef7af60c98", null ],
     [ "SBK_STATUS_CHECK_MSG", "result_8h.html#ab4998c7e49990e0d3835f48759973b9a", null ],
     [ "SBK_STATUS_FAIL", "result_8h.html#afe0129032e9b76d9cb653b1633053902", null ],

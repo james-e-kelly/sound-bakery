@@ -414,8 +414,6 @@ Macros</h2></td></tr>
 <tr class="memdesc:aeb193df997f31b2b2b4c90e3fec218b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guards <code class="param">cond</code>; if false, logs <code class="param">code</code> — does NOT return.  <br /></td></tr>
 <tr class="memitem:aab549e9356a0b70be02555677dafc2b0" id="r_aab549e9356a0b70be02555677dafc2b0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab549e9356a0b70be02555677dafc2b0">SBK_REPORT_MSG</a>(cond,  code, ...)</td></tr>
 <tr class="memdesc:aab549e9356a0b70be02555677dafc2b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guards <code class="param">cond</code>; if false, logs a fmt-formatted message — does NOT return.  <br /></td></tr>
-<tr class="memitem:a15c8f648f22d4a1f7afb3d141c9ed103" id="r_a15c8f648f22d4a1f7afb3d141c9ed103"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a15c8f648f22d4a1f7afb3d141c9ed103">SBK_REPORTV</a>(expr)</td></tr>
-<tr class="memdesc:a15c8f648f22d4a1f7afb3d141c9ed103"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs <code class="param">expr</code> (a <code><a class="el" href="error_8h.html#afcef97889524d7e58d0da81349a7f990" title="The result of a fallible operation: a value of type T, or an sbk::error.">sbk::result</a></code>); if it fails, logs — does NOT return. Value is discarded.  <br /></td></tr>
 <tr class="memitem:ad37662a0f67dc11b8c1c4db07d80a64f" id="r_ad37662a0f67dc11b8c1c4db07d80a64f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad37662a0f67dc11b8c1c4db07d80a64f">SBK_REPORT_C</a>(expr)</td></tr>
 <tr class="memdesc:ad37662a0f67dc11b8c1c4db07d80a64f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls a C function returning <code><a class="el" href="sound__chef_8h.html#ad65430c2fb142de4e481da0839592e04" title="Status codes.">sbk_status</a></code>; if non-success, logs — does NOT return.  <br /></td></tr>
 <tr class="memitem:a3dc3a5d78bfa7f23707dc63b641493b9" id="r_a3dc3a5d78bfa7f23707dc63b641493b9"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3dc3a5d78bfa7f23707dc63b641493b9">SBK_REPORT_IF</a>(cond,  code)</td></tr>
@@ -426,7 +424,7 @@ Macros</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><a class="el" href="error_8h.html#afcef97889524d7e58d0da81349a7f990">sbk::result</a> and the control-flow macros that make error handling automatic. </p>
 <p>The goal: a function calls another and, on failure, writes no logging or plumbing code. It just forwards. Logging happens once, at the origin, courtesy of sbk::make_error.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md65"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
 Which macro do I use?</h2>
 <p>Look at what YOUR function returns. That picks the prefix; the verb picks the action.</p>
 <table class="markdownTable">
@@ -442,12 +440,12 @@ Which macro do I use?</h2>
 <p>Verbs (same meaning in every family):</p>
 <p>CHECK - guard a bool condition; on failure, log + return the given code as a failure. TRY - run a fallible call; on failure, log (at origin) + return/forward the failure. FAIL - unconditionally log + return a failure (e.g. an unreachable branch). REPORT - log on failure but do NOT return — caller keeps going.</p>
 <p>Suffixes:</p>
-<p>_MSG - takes a fmt-style message + args for context the code alone can't convey. _C - the call being TRY'd is a C function that returns <code><a class="el" href="sound__chef_8h.html#ad65430c2fb142de4e481da0839592e04" title="Status codes.">sbk_status</a></code>.</p>
+<p>_MSG - takes a fmt-style message + args for context the code alone can't convey. _C - the call being TRY'd is a C function that returns <code><a class="el" href="sound__chef_8h.html#ad65430c2fb142de4e481da0839592e04" title="Status codes.">sbk_status</a></code>. V - The expression inside the macro's return type is discarded/unused.</p>
 <p>So, for example:</p><ul>
 <li>In a <span class="tt"><a class="el" href="error_8h.html#afcef97889524d7e58d0da81349a7f990" title="The result of a fallible operation: a value of type T, or an sbk::error.">sbk::result</a>&lt;T&gt;</span> function: SBK_CHECK, SBK_CHECK_MSG, SBK_TRY, SBK_TRY_C, SBK_FAIL</li>
 <li>In a <span class="tt"><a class="el" href="sound__chef_8h.html#ad65430c2fb142de4e481da0839592e04" title="Status codes.">sbk_status</a></span> function: SBK_STATUS_CHECK, SBK_STATUS_CHECK_MSG, SBK_STATUS_TRY_C, SBK_STATUS_FAIL</li>
 <li>In a <span class="tt">sbk_id</span> function: SBK_ID_CHECK, SBK_ID_CHECK_MSG</li>
-<li>Log only (any function): SBK_REPORT, SBK_REPORT_MSG, SBK_REPORTV, SBK_REPORT_C</li>
+<li>Log only (any function; never on an <span class="tt"><a class="el" href="error_8h.html#afcef97889524d7e58d0da81349a7f990" title="The result of a fallible operation: a value of type T, or an sbk::error.">sbk::result</a>&lt;T&gt;</span>): SBK_REPORT, SBK_REPORT_MSG, SBK_REPORT_C</li>
 <li>Log + branch (any function): SBK_REPORT_IF, SBK_REPORT_IF_C</li>
 </ul>
 <p>See error/README.md for a fuller guide and worked examples. </p>
@@ -511,7 +509,7 @@ Which macro do I use?</h2>
 </div><!-- fragment -->
 <p>Guards <code class="param">cond</code>; if false, logs a fmt-formatted <code class="param">message</code> and returns <code class="param">code</code> as an error. </p>
 <div class="fragment"><div class="line"><a class="code hl_define" href="#a7e4bd26979df494c87e16f2492fac1b4">SBK_CHECK_MSG</a>(voice != <span class="keyword">nullptr</span>, SBK_ERR_NULL, <span class="stringliteral">&quot;voice playback is broken: no voice for &#39;{}&#39;&quot;</span>, name);</div>
-<div class="ttc" id="aresult_8h_html_a7e4bd26979df494c87e16f2492fac1b4"><div class="ttname"><a href="#a7e4bd26979df494c87e16f2492fac1b4">SBK_CHECK_MSG</a></div><div class="ttdeci">#define SBK_CHECK_MSG(cond, code,...)</div><div class="ttdoc">Guards cond; if false, logs a fmt-formatted message and returns code as an error.</div><div class="ttdef"><b>Definition</b> result.h:129</div></div>
+<div class="ttc" id="aresult_8h_html_a7e4bd26979df494c87e16f2492fac1b4"><div class="ttname"><a href="#a7e4bd26979df494c87e16f2492fac1b4">SBK_CHECK_MSG</a></div><div class="ttdeci">#define SBK_CHECK_MSG(cond, code,...)</div><div class="ttdoc">Guards cond; if false, logs a fmt-formatted message and returns code as an error.</div><div class="ttdef"><b>Definition</b> result.h:130</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -751,7 +749,7 @@ Which macro do I use?</h2>
 <p>Guards <code class="param">cond</code>; if false, logs <code class="param">code</code>. Evaluates to the condition, for use in <code>if()</code>. </p>
 <div class="fragment"><div class="line"><span class="keywordflow">if</span> (<a class="code hl_define" href="#a3dc3a5d78bfa7f23707dc63b641493b9">SBK_REPORT_IF</a>(ptr != <span class="keyword">nullptr</span>, SBK_ERR_NULL))</div>
 <div class="line">    use(ptr);</div>
-<div class="ttc" id="aresult_8h_html_a3dc3a5d78bfa7f23707dc63b641493b9"><div class="ttname"><a href="#a3dc3a5d78bfa7f23707dc63b641493b9">SBK_REPORT_IF</a></div><div class="ttdeci">#define SBK_REPORT_IF(cond, code)</div><div class="ttdoc">Guards cond; if false, logs code. Evaluates to the condition, for use in if().</div><div class="ttdef"><b>Definition</b> result.h:298</div></div>
+<div class="ttc" id="aresult_8h_html_a3dc3a5d78bfa7f23707dc63b641493b9"><div class="ttname"><a href="#a3dc3a5d78bfa7f23707dc63b641493b9">SBK_REPORT_IF</a></div><div class="ttdeci">#define SBK_REPORT_IF(cond, code)</div><div class="ttdoc">Guards cond; if false, logs code. Evaluates to the condition, for use in if().</div><div class="ttdef"><b>Definition</b> result.h:286</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -780,7 +778,7 @@ Which macro do I use?</h2>
 <p>Calls a C function returning <code><a class="el" href="sound__chef_8h.html#ad65430c2fb142de4e481da0839592e04" title="Status codes.">sbk_status</a></code>; if non-success, logs. Evaluates to <code>true</code> on success. </p>
 <div class="fragment"><div class="line"><span class="keywordflow">if</span> (<a class="code hl_define" href="#a8227e462b5b2b222e957cc690d05c9cc">SBK_REPORT_IF_C</a>(<a class="code hl_function" href="sound__chef_8h.html#a35b68d565beb4e71bcf2a36ac53f1a73">sc_system_play_sound</a>(sys, s, &amp;v)))</div>
 <div class="line">    use(v);</div>
-<div class="ttc" id="aresult_8h_html_a8227e462b5b2b222e957cc690d05c9cc"><div class="ttname"><a href="#a8227e462b5b2b222e957cc690d05c9cc">SBK_REPORT_IF_C</a></div><div class="ttdeci">#define SBK_REPORT_IF_C(expr)</div><div class="ttdoc">Calls a C function returning sbk_status; if non-success, logs. Evaluates to true on success.</div><div class="ttdef"><b>Definition</b> result.h:314</div></div>
+<div class="ttc" id="aresult_8h_html_a8227e462b5b2b222e957cc690d05c9cc"><div class="ttname"><a href="#a8227e462b5b2b222e957cc690d05c9cc">SBK_REPORT_IF_C</a></div><div class="ttdeci">#define SBK_REPORT_IF_C(expr)</div><div class="ttdoc">Calls a C function returning sbk_status; if non-success, logs. Evaluates to true on success.</div><div class="ttdef"><b>Definition</b> result.h:302</div></div>
 <div class="ttc" id="asound__chef_8h_html_a35b68d565beb4e71bcf2a36ac53f1a73"><div class="ttname"><a href="sound__chef_8h.html#a35b68d565beb4e71bcf2a36ac53f1a73">sc_system_play_sound</a></div><div class="ttdeci">sbk_status SC_API sc_system_play_sound(sc_system *system, sc_sound *sound, sc_voice_handle *outVoiceHandle, sc_node_group *parent, sc_bool paused)</div><div class="ttdoc">Tries to assign a new sc_voice for the sound.</div><div class="ttdef"><b>Definition</b> sound_chef.c:705</div></div>
 </div><!-- fragment --> 
 </div>
@@ -815,34 +813,6 @@ Which macro do I use?</h2>
 <div class="line">    } <span class="keywordflow">while</span> (0)</div>
 </div><!-- fragment -->
 <p>Guards <code class="param">cond</code>; if false, logs a fmt-formatted message — does NOT return. </p>
-
-</div>
-</div>
-<a id="a15c8f648f22d4a1f7afb3d141c9ed103" name="a15c8f648f22d4a1f7afb3d141c9ed103"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a15c8f648f22d4a1f7afb3d141c9ed103">&#9670;&#160;</a></span>SBK_REPORTV</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define SBK_REPORTV</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>expr</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">do</span>                                                              \</div>
-<div class="line">    {                                                               \</div>
-<div class="line">        <span class="keyword">auto</span>&amp;&amp; SBK_DETAIL_UNIQUE(sbkResult_) = (expr);              \</div>
-<div class="line">        if (!SBK_DETAIL_UNIQUE(sbkResult_).has_value()) [[unlikely]] \</div>
-<div class="line">            ::sbk::log_error(                                       \</div>
-<div class="line">                <a class="code hl_function" href="error_8h.html#ac7024b50a770dfcbd2f396f4469e7067">::sbk::to_status</a>(SBK_DETAIL_UNIQUE(sbkResult_)),    \</div>
-<div class="line">                #expr);                                             \</div>
-<div class="line">    } <span class="keywordflow">while</span> (0)</div>
-<div class="ttc" id="aerror_8h_html_ac7024b50a770dfcbd2f396f4469e7067"><div class="ttname"><a href="error_8h.html#ac7024b50a770dfcbd2f396f4469e7067">sbk::to_status</a></div><div class="ttdeci">auto to_status(const result&lt; T &gt; &amp;r) -&gt; sbk_status</div><div class="ttdoc">Collapses a rich result back into a C-ABI sbk_status code.</div><div class="ttdef"><b>Definition</b> error.h:94</div></div>
-</div><!-- fragment -->
-<p>Runs <code class="param">expr</code> (a <code><a class="el" href="error_8h.html#afcef97889524d7e58d0da81349a7f990" title="The result of a fallible operation: a value of type T, or an sbk::error.">sbk::result</a></code>); if it fails, logs — does NOT return. Value is discarded. </p>
 
 </div>
 </div>
@@ -1027,7 +997,7 @@ Which macro do I use?</h2>
 </div><!-- fragment -->
 <p>Evaluates <code class="param">expr</code> (a <code><a class="el" href="error_8h.html#afcef97889524d7e58d0da81349a7f990" title="The result of a fallible operation: a value of type T, or an sbk::error.">sbk::result</a><u></code>), binds its value via <code class="param">decl</code>, else forwards the error. </u></p>
 <div class="fragment"><div class="line"><a class="code hl_define" href="#a4e7f09f13582f17371d0441b86f116d0">SBK_TRY</a>(<span class="keyword">auto</span> sound, load_sound(path));   <span class="comment">// sound is the unwrapped value; errors early-return</span></div>
-<div class="ttc" id="aresult_8h_html_a4e7f09f13582f17371d0441b86f116d0"><div class="ttname"><a href="#a4e7f09f13582f17371d0441b86f116d0">SBK_TRY</a></div><div class="ttdeci">#define SBK_TRY(decl, expr)</div><div class="ttdoc">Evaluates expr (a sbk::result), binds its value via decl, else forwards the error.</div><div class="ttdef"><b>Definition</b> result.h:67</div></div>
+<div class="ttc" id="aresult_8h_html_a4e7f09f13582f17371d0441b86f116d0"><div class="ttname"><a href="#a4e7f09f13582f17371d0441b86f116d0">SBK_TRY</a></div><div class="ttdeci">#define SBK_TRY(decl, expr)</div><div class="ttdoc">Evaluates expr (a sbk::result), binds its value via decl, else forwards the error.</div><div class="ttdef"><b>Definition</b> result.h:68</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -1083,7 +1053,7 @@ Which macro do I use?</h2>
 </div><!-- fragment -->
 <p>Like <code>SBK_TRY_C</code>, but attaches a fmt-formatted context message the code alone can't convey. </p>
 <div class="fragment"><div class="line"><a class="code hl_define" href="#a6029e0de75c6aa27ee0d5880cee5db2d">SBK_TRY_C_MSG</a>(<a class="code hl_function" href="sound__chef_8h.html#a35b68d565beb4e71bcf2a36ac53f1a73">sc_system_play_sound</a>(sys, s, &amp;inst), <span class="stringliteral">&quot;voice playback for &#39;{}&#39;&quot;</span>, voiceName);</div>
-<div class="ttc" id="aresult_8h_html_a6029e0de75c6aa27ee0d5880cee5db2d"><div class="ttname"><a href="#a6029e0de75c6aa27ee0d5880cee5db2d">SBK_TRY_C_MSG</a></div><div class="ttdeci">#define SBK_TRY_C_MSG(expr,...)</div><div class="ttdoc">Like SBK_TRY_C, but attaches a fmt-formatted context message the code alone can&#39;t convey.</div><div class="ttdef"><b>Definition</b> result.h:104</div></div>
+<div class="ttc" id="aresult_8h_html_a6029e0de75c6aa27ee0d5880cee5db2d"><div class="ttname"><a href="#a6029e0de75c6aa27ee0d5880cee5db2d">SBK_TRY_C_MSG</a></div><div class="ttdeci">#define SBK_TRY_C_MSG(expr,...)</div><div class="ttdoc">Like SBK_TRY_C, but attaches a fmt-formatted context message the code alone can&#39;t convey.</div><div class="ttdef"><b>Definition</b> result.h:105</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

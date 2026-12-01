@@ -134,14 +134,14 @@ $(function(){initNavTree('ChefProgrammerGuide.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p>Welcome to Sound Chef's programmer's guide. Sound Chef is a low level audio playback library suited for video games. It can be thought of as an extension and wrapper of miniaudio. Miniaudio will be referenced heavily in this guide and it is recommended to be familiar with the tool. You can read its docs <a href="https://miniaud.io/docs/manual/index.html">here</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md68"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
 Creating The System Object</h2>
 <p><a class="el" href="structsc__system.html" title="Object that manages the node graph, sounds, output etc.">sc_system</a> is a plain struct that can be declared directly. Zero-initialize it and call sc_system_init to connect it to an audio output. When finished, call sc_system_close to tear it down.</p>
 <div class="fragment"><div class="line"><a class="code hl_struct" href="structsc__system.html">sc_system</a> system = {0};</div>
 <div class="line">sc_system_init(&amp;system, NULL);</div>
 <div class="ttc" id="astructsc__system_html"><div class="ttname"><a href="structsc__system.html">sc_system</a></div><div class="ttdoc">Object that manages the node graph, sounds, output etc.</div><div class="ttdef"><b>Definition</b> sound_chef.h:1361</div></div>
 </div><!-- fragment --><p>The system manages the node graph, sounds, resources, and outputting audio to the audio device.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md69"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
 Playing A Sound</h2>
 <p>With a <a class="el" href="structsc__system.html">sc_system</a> object, playing a sound is incredibly easy.</p>
 <div class="fragment"><div class="line"><a class="code hl_struct" href="structsc__system.html">sc_system</a> system = {0};</div>
@@ -161,7 +161,7 @@ Playing A Sound</h2>
 <li>If multiple calls to <a class="el" href="sound__chef_8h.html#a35b68d565beb4e71bcf2a36ac53f1a73">sc_system_play_sound</a> were made to the <a class="el" href="structsc__sound.html">sc_sound</a> object, only one sound would be heard and not many.</li>
 </ol>
 <p>Memory bloat isn't an issue here as miniaudio doesn't copy the loaded sound buffer but the pointers to that resource. Miniaudio also handles reference counting and will release the resource when all sounds have finished playing and the original <a class="el" href="structsc__sound.html">sc_sound</a> is released.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md70"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md76"></a>
 DSP</h2>
 <p>For programs where the outcome is not predetermined, there is a need to abstract away strongly defined types. Sound Bakery is a clear example as a user can insert many different types of effects into the signal chain; this would be cumbersome if unique code was requried each time and for each effect.</p>
 <p>By abstracting effects into <a class="el" href="structsc__dsp.html">sc_dsp</a> objects, a user can quickly call functions like sc_dsp_config_init and sc_system_create_dsp to create many different effects with ease. Sound Chef handles initializing the underlying <span class="tt">ma_*_node</span> objects.</p>
@@ -175,7 +175,7 @@ DSP</h2>
 <div class="ttc" id="astructsc__dsp__config_html"><div class="ttname"><a href="structsc__dsp__config.html">sc_dsp_config</a></div><div class="ttdoc">Runtime configuration for creating a DSP unit.</div><div class="ttdef"><b>Definition</b> sound_chef.h:599</div></div>
 <div class="ttc" id="astructsc__dsp_html"><div class="ttname"><a href="structsc__dsp.html">sc_dsp</a></div><div class="ttdoc">DSP units that connect and form chains within sc_node_group. Extensions of ma_node types with extra i...</div><div class="ttdef"><b>Definition</b> sound_chef.h:524</div></div>
 </div><!-- fragment --><p>Many DSP parameters are defined in sound_chef_dsp.h</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
 Node Groups</h2>
 <p>Sound Chef adds the concept of "Node Groups". These are analogous to busses and Channels/ChannelControls in FMOD. The intention is to create an easy API for inserting, removing, and modifying DSPs.</p>
 <p>To create a new <a class="el" href="structsc__node__group.html">sc_node_group</a>, call sc_system_create_node_group. The created node group connects to the endpoint/audio device by default.</p>
@@ -217,7 +217,7 @@ Node Groups</h2>
 <div class="line"> </div>
 <div class="line">sc_node_group_set_parent(child, get_parent);</div>
 </div><!-- fragment --><p>It is recommended to refer to the SB::Engine::node_instance class for how Sound Bakery uses Sound Chef to connect node groups together, insert lowpass and highpass effects, and insert user-defined effects.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md78"></a>
 Complete Example: Interactive Footstep System</h2>
 <p>Here's a practical example combining sounds, effects, and node groups for an interactive audio system:</p>
 <div class="fragment"><div class="line"><a class="code hl_struct" href="structsc__system.html">sc_system</a> system = {0};</div>
@@ -250,7 +250,7 @@ Complete Example: Interactive Footstep System</h2>
 <div class="line"> </div>
 <div class="line">sc_sound_instance* instance2 = NULL;</div>
 <div class="line"><a class="code hl_function" href="sound__chef_8h.html#a35b68d565beb4e71bcf2a36ac53f1a73">sc_system_play_sound</a>(&amp;system, footstep_dirt, &amp;instance2, footstep_bus, SC_FALSE);</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md73"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md79"></a>
 Error Handling</h2>
 <p>Most Sound Chef functions return sc_result. Always check for errors:</p>
 <div class="fragment"><div class="line"><a class="code hl_struct" href="structsc__system.html">sc_system</a> system = {0};</div>
@@ -259,11 +259,11 @@ Error Handling</h2>
 <div class="line">    <span class="comment">// Handle error</span></div>
 <div class="line">    <span class="keywordflow">return</span>;</div>
 <div class="line">}</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md80"></a>
 Cleanup</h2>
 <p>Always close the system when done:</p>
 <div class="fragment"><div class="line">sc_system_close(&amp;system);</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
 Memory Management</h2>
 <ul>
 <li><a class="el" href="structsc__sound.html">sc_sound</a> objects represent loaded audio data and are reference-counted</li>
@@ -272,7 +272,7 @@ Memory Management</h2>
 <li>Node graphs and DSP effects are managed by the system and released with it</li>
 <li>For thread-safe operations, see SECURITY.md</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md76"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md82"></a>
 Available DSP Effects</h2>
 <p>Sound Chef provides these DSP effect types (see sound_chef_dsp.h for parameter details):</p>
 <table class="markdownTable">
@@ -300,7 +300,7 @@ Available DSP Effects</h2>
 <td class="markdownTableBodyNone">Gating  </td><td class="markdownTableBodyNone">Silence below threshold  </td><td class="markdownTableBodyNone">Threshold, Attack, Release  </td></tr>
 </table>
 <p>Refer to miniaudio documentation for detailed effect behavior: <a href="https://miniaud.io/docs/manual/index.html#DSP">https://miniaud.io/docs/manual/index.html#DSP</a></p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
 Performance Tips</h2>
 <ul>
 <li><b>Reuse Sounds</b>: Create sounds once, play instances many times</li>

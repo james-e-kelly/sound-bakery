@@ -70,10 +70,17 @@ var NAVTREE =
       ] ],
       [ "Community", "md_CONTRIBUTING.html#autotoc_md36", null ]
     ] ],
+    [ "0001: Error Handling", "md_docs_2developing_2decisions_20001-error-handling.html", [
+      [ "Context", "md_docs_2developing_2decisions_20001-error-handling.html#autotoc_md45", null ],
+      [ "Decision drivers", "md_docs_2developing_2decisions_20001-error-handling.html#autotoc_md46", null ],
+      [ "Considered options", "md_docs_2developing_2decisions_20001-error-handling.html#autotoc_md47", null ],
+      [ "Decision", "md_docs_2developing_2decisions_20001-error-handling.html#autotoc_md48", null ],
+      [ "Consequences", "md_docs_2developing_2decisions_20001-error-handling.html#autotoc_md49", null ]
+    ] ],
     [ "Inspiration", "md_docs_2Inspiration.html", [
-      [ "Audio Tools", "md_docs_2Inspiration.html#autotoc_md49", null ],
-      [ "Open-Source Projects", "md_docs_2Inspiration.html#autotoc_md50", null ],
-      [ "UI/UX", "md_docs_2Inspiration.html#autotoc_md51", null ]
+      [ "Audio Tools", "md_docs_2Inspiration.html#autotoc_md55", null ],
+      [ "Open-Source Projects", "md_docs_2Inspiration.html#autotoc_md56", null ],
+      [ "UI/UX", "md_docs_2Inspiration.html#autotoc_md57", null ]
     ] ],
     [ "User Manual", "UserManual.html", "UserManual" ],
     [ "Todo List", "todo.html", null ],
@@ -106,7 +113,7 @@ var NAVTREEINDEX =
 [
 "ChefProgrammerGuide.html",
 "dir_ff0a2b414402cdf234dd33d609b6c52b.html",
-"structsbk_1_1engine_1_1gather__children__context.html#a9e04c42bab2130817b28e3a98401bf5e"
+"structsbk_1_1engine_1_1action.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

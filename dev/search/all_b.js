@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['game_20jam_20ready_0',['0.2.0 – 0.9.0 — Game Jam Ready',['../Roadmap.html#autotoc_md55',1,'']]],
+  ['game_20jam_20ready_0',['0.2.0 – 0.9.0 — Game Jam Ready',['../Roadmap.html#autotoc_md61',1,'']]],
   ['game_5fobject_1',['game_object',['../classsbk_1_1engine_1_1game__object.html',1,'sbk::engine']]],
   ['gather_5fchildren_5fcontext_2',['gather_children_context',['../structsbk_1_1engine_1_1gather__children__context.html',1,'sbk::engine']]],
   ['gather_5fchildren_5ffor_5fplay_3',['gather_children_for_play',['../classsbk_1_1engine_1_1blend__container.html#afd5104985cc5d17ce3d35cb0a003c70a',1,'sbk::engine::blend_container::gather_children_for_play()'],['../classsbk_1_1engine_1_1container.html#a2bdea35d369446f829df1e5c11f7e371',1,'sbk::engine::container::gather_children_for_play()'],['../classsbk_1_1engine_1_1random__container.html#ad44f02ed88b9222376fd1ee2cd27c48a',1,'sbk::engine::random_container::gather_children_for_play()'],['../classsbk_1_1engine_1_1sequence__container.html#ac2898cf4b046999f80110453b07defaa',1,'sbk::engine::sequence_container::gather_children_for_play()'],['../classsbk_1_1engine_1_1sound__container.html#adfe91c17cb4050f8691c43dc457c6c16',1,'sbk::engine::sound_container::gather_children_for_play()'],['../classsbk_1_1engine_1_1switch__container.html#a861256d6586fc119aa696a6b48e14e6f',1,'sbk::engine::switch_container::gather_children_for_play()']]],
@@ -14,7 +14,7 @@ var searchData=
   ['getting_20started_11',['Getting Started',['../index.html#autotoc_md4',1,'']]],
   ['global_5fparameter_5flist_12',['global_parameter_list',['../structsbk_1_1engine_1_1global__parameter__list.html',1,'sbk::engine']]],
   ['goal_13',['Goal',['../index.html#autotoc_md2',1,'']]],
-  ['groups_14',['Node Groups',['../ChefProgrammerGuide.html#autotoc_md71',1,'']]],
+  ['groups_14',['Node Groups',['../ChefProgrammerGuide.html#autotoc_md77',1,'']]],
   ['guide_15',['Guide',['../ProgrammerGuide.html',1,'Programmer&apos;s Guide'],['../ChefProgrammerGuide.html',1,'Sound Chef Programmer&apos;s Guide'],['../UserGuide.html',1,'User Guide']]],
   ['guides_16',['Guides',['../Guides.html',1,'UserManual']]]
 ];
