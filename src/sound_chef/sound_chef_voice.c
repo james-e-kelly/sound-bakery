@@ -842,7 +842,7 @@ static void sc_real_voice_update_highpass_if_required(sc_real_voice* realVoice)
     }
 }
 
-static ma_uint64 sc_get_required_input_frames_from_resampler(ma_resampler* resampler, ma_uint64 outputFrameCount, ma_uint64 frameCap)
+static ma_uint64 sc_get_required_input_frames_from_resampler(ma_linear_resampler* resampler, ma_uint64 outputFrameCount, ma_uint64 frameCap)
 {
     ma_uint64 requiredInputFrames = 0;
     ma_linear_resampler_get_required_input_frame_count(resampler, outputFrameCount, &requiredInputFrames);
