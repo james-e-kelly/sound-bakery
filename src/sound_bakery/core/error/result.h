@@ -18,7 +18,7 @@
  *   Your function returns ...   | Prefix       | Recommended?
  *   --------------------------- | ------------ | -----------------------------------------
  *   sbk::result<T>  (rich)      | (none)       | Yes - preferred for new C++ code
- *   sbk_status      (C code)    | SBK_STATUS_    | Only at the C ABI boundary / legacy code
+ *   sbk_status      (C code)    | SBK_STATUS_  | Only at the C ABI boundary / legacy code
  *   sbk_id          (lookups)   | SBK_ID_      | Only for legacy id-returning lookups
  *
  * Verbs (same meaning in every family):
@@ -32,13 +32,14 @@
  *
  *   _MSG   - takes a fmt-style message + args for context the code alone can't convey.
  *   _C     - the call being TRY'd is a C function that returns @c sbk_status.
+ *   V      - The expression inside the macro's return type is discarded/unused.
  *
  * So, for example:
- *   - In a `sbk::result<T>` function:  SBK_CHECK, SBK_CHECK_MSG, SBK_TRY, SBK_TRY_C, SBK_FAIL
- *   - In a `sbk_status`    function:  SBK_STATUS_CHECK, SBK_STATUS_CHECK_MSG, SBK_STATUS_TRY_C, SBK_STATUS_FAIL
- *   - In a `sbk_id`        function:  SBK_ID_CHECK, SBK_ID_CHECK_MSG
- *   - Log only (any function):        SBK_REPORT, SBK_REPORT_MSG, SBK_REPORTV, SBK_REPORT_C
- *   - Log + branch (any function):    SBK_REPORT_IF, SBK_REPORT_IF_C
+ *   - In a `sbk::result<T>` function:                          SBK_CHECK, SBK_CHECK_MSG, SBK_TRY, SBK_TRY_C, SBK_FAIL
+ *   - In a `sbk_status`    function:                           SBK_STATUS_CHECK, SBK_STATUS_CHECK_MSG, SBK_STATUS_TRY_C, SBK_STATUS_FAIL
+ *   - In a `sbk_id`        function:                           SBK_ID_CHECK, SBK_ID_CHECK_MSG
+ *   - Log only (any function; never on an `sbk::result<T>`):   SBK_REPORT, SBK_REPORT_MSG, SBK_REPORT_C
+ *   - Log + branch (any function):                             SBK_REPORT_IF, SBK_REPORT_IF_C
  *
  * See error/README.md for a fuller guide and worked examples.
  */
@@ -240,7 +241,7 @@
     } while (0)
 
 // ===========================================================================
-// Family 4 - log only, no return   (caller keeps going)
+// Family 4 - log only, no return   (caller keeps going) - Never reports on sbk::result<T> because they are logged at origin
 // ===========================================================================
 
 /**
@@ -261,19 +262,6 @@
     {                                                             \
         if (!(cond)) [[unlikely]]                                 \
             ::sbk::log_error((code), ::fmt::format(__VA_ARGS__)); \
-    } while (0)
-
-/**
- * @brief Runs @p expr (a @c sbk::result); if it fails, logs — does NOT return. Value is discarded.
- */
-#define SBK_REPORTV(expr)                                           \
-    do                                                              \
-    {                                                               \
-        auto&& SBK_DETAIL_UNIQUE(sbkResult_) = (expr);              \
-        if (!SBK_DETAIL_UNIQUE(sbkResult_).has_value()) [[unlikely]] \
-            ::sbk::log_error(                                       \
-                ::sbk::to_status(SBK_DETAIL_UNIQUE(sbkResult_)),    \
-                #expr);                                             \
     } while (0)
 
 /**

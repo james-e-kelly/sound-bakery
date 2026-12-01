@@ -82,7 +82,6 @@ return foundId;
 ```cpp
 SBK_REPORT(ptr != nullptr, SBK_ERR_NULL);                        // log if false, carry on
 SBK_REPORT_MSG(ok, SBK_ERR_BAKERY, "bad state for '{}'", name);
-SBK_REPORTV(some_result_void_fn());                              // log a failed sbk::result
 SBK_REPORT_C(sc_system_update(sys));                             // log a failed C call
 
 if (SBK_REPORT_IF(ptr != nullptr, SBK_ERR_NULL))                 // log if false, and branch on it
